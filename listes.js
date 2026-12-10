@@ -31,100 +31,18 @@
 
 const LISTES = [
   {
-    titre: "Anglais · La vie de tous les jours",
-    drapeau: "🇬🇧",
-    voix: "en-GB",
-    mots: `
-      the house ; la maison
-      the kitchen ; la cuisine
-      the bedroom ; la chambre
-      the window ; la fenêtre
-      the door ; la porte
-      the key ; la clé
-      the chair ; la chaise
-      the bed ; le lit
-      the friend ; l'ami
-      the breakfast ; le petit-déjeuner
-      the weather ; le temps (qu'il fait)
-      to eat ; manger
-      to drink ; boire
-      to sleep ; dormir
-      to read ; lire
-      to write ; écrire
-      to buy ; acheter
-      to learn ; apprendre
-      always ; toujours
-      tomorrow ; demain
-    `,
-  },
-  {
-    titre: "Allemand · Les premiers mots",
+    titre: "Poisson (18)",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
-      der Hund, -e ; le chien
-      die Katze, -n ; le chat
-      das Haus, ¨er ; la maison
-      die Schule, -n ; l'école
-      das Buch, ¨er ; le livre
-      der Freund, -e ; l'ami
-      die Stadt, ¨e ; la ville
-      das Auto, -s ; la voiture
-      der Tisch, -e ; la table
-      die Woche, -n ; la semaine
-      das Wasser ; l'eau
-      der Apfel, ¨ ; la pomme
-      spielen ; jouer
-      lernen ; apprendre
-      sprechen ; parler
-      gehen ; aller (à pied)
-      schön ; beau, joli
-      groß ; grand
-      klein ; petit
-      heute ; aujourd'hui
-    `,
-  },
-  {
-    titre: "Espagnol · En voyage",
-    drapeau: "🇪🇸",
-    voix: "es-ES",
-    mots: `
-      el viaje ; le voyage
-      la playa ; la plage
-      el aeropuerto ; l'aéroport
-      la maleta ; la valise
-      el billete ; le billet
-      la estación ; la gare
-      el tren ; le train
-      la calle ; la rue
-      el mar ; la mer
-      la montaña ; la montagne
-      el hotel ; l'hôtel
-      la llave ; la clé
-      el desayuno ; le petit-déjeuner
-      la cuenta ; l'addition
-      el dinero ; l'argent
-      viajar ; voyager
-      buscar ; chercher
-      caro ; cher
-      cerca ; près
-      ¿Dónde está? ; Où est… ?
-    `,
-  },
-
-  // -----------------------------------------------------
-  //  Mon vocabulaire d'allemand (copié de voc-benji.txt).
-  //  Les lignes # le coupent en une petite liste par thème.
-  // -----------------------------------------------------
-  {
-    titre: "Mon allemand",
-    drapeau: "🇩🇪",
-    voix: "de-DE",
-    mots: `
-      # Poisson (18)
       der Fisch, -e ; le poisson
-
-      # Légumes (19)
+    `,
+  },
+  {
+    titre: "Légumes (19)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       das Gemüse ; les légumes
       die Bohne, -n ; le haricot
       die Erbse, -n ; le (petit) pois
@@ -135,8 +53,13 @@ const LISTES = [
       die Zwiebel, -n ; l'oignon
       der Salat, -e ; la salade
       die Gurke, -n ; le concombre
-
-      # Fruits (20)
+    `,
+  },
+  {
+    titre: "Fruits (20)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       das Obst ; les fruits
       die Frucht, ¨e ; le fruit
       reif ; mûr
@@ -150,15 +73,25 @@ const LISTES = [
       die Nuss, ¨e ; la noix
       die Orange, -n ; l'orange
       die Zitrone, -n ; le citron
-
-      # Desserts et sucreries (21)
+    `,
+  },
+  {
+    titre: "Desserts et sucreries (21)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       der Nachtisch ; le dessert
       das Dessert, -s ; le dessert
       das Eis ; la glace
       das/der Bonbon, -s ; le bonbon
       die Schokolade ; le chocolat
-
-      # Boissons (22)
+    `,
+  },
+  {
+    titre: "Boissons (22)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       der Durst ; la soif
       durstig ; qui a soif, assoiffé
       trinken ; boire
@@ -178,8 +111,13 @@ const LISTES = [
       betrunken ; ivre
       Prost! ; À votre santé !
       Gesundheit! ; À vos souhaits !
-
-      # Goût (23)
+    `,
+  },
+  {
+    titre: "Goût (23)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       probieren ; goûter
       der Geschmack ; le goût
       schmecken ; avoir un goût
@@ -195,8 +133,13 @@ const LISTES = [
       bitter ; amer
       der Senf ; la moutarde
       der Pfeffer ; le poivre
-
-      # Cuisine (24)
+    `,
+  },
+  {
+    titre: "Cuisine (24)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       die Küche, -n ; la cuisine
       der Herd, -e ; la cuisinière
       der Topf, ¨e ; la casserole
@@ -214,8 +157,13 @@ const LISTES = [
       haltbar (sein) ; à consommer
       das Kochbuch, ¨er ; le livre de cuisine
       das Rezept, -e ; la recette
-
-      # Vaisselle (25)
+    `,
+  },
+  {
+    titre: "Vaisselle (25)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       das Tuch, ¨er ; la nappe
       das Geschirr ; la vaisselle
       der Teller, - ; l'assiette
@@ -234,8 +182,13 @@ const LISTES = [
       abwaschen ; faire la vaisselle
       spülen ; rincer
       abtrocknen ; sécher
-
-      # Restaurant (26)
+    `,
+  },
+  {
+    titre: "Restaurant (26)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       das Restaurant, -s ; le restaurant
       das Café, -s ; le salon de thé
       die Kneipe, -n ; le bistro
@@ -251,8 +204,13 @@ const LISTES = [
       bestellen ; commander
       zahlen ; payer
       das Trinkgeld, -er ; le pourboire
-
-      # Fumer (27)
+    `,
+  },
+  {
+    titre: "Fumer (27)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       der Raucher, - ; le fumeur
       die Zigarette, -n ; la cigarette
       die Zigarre, -n ; le cigare
@@ -265,8 +223,13 @@ const LISTES = [
       der Aschenbecher, - ; le cendrier
       der Nichtraucher, - ; le non-fumeur
       die Droge, -n ; la drogue
-
-      # Quantité (188)
+    `,
+  },
+  {
+    titre: "Quantité (188)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       die Menge, -n ; la quantité
       die Masse, -n ; la masse
       die Portion, -en ; la portion
@@ -301,8 +264,13 @@ const LISTES = [
       mindestens ; au moins
       höchstens ; au maximum
       der Rest, -e ; le reste
-
-      # Nombres (189)
+    `,
+  },
+  {
+    titre: "Nombres (189)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       die Zahl, -en ; le nombre
       die Nummer, -n ; le numéro
       einige ; quelques
@@ -317,8 +285,13 @@ const LISTES = [
       das Drittel, - ; le tiers
       das Viertel, - ; le quart
       zählen ; compter
-
-      # Chiffres
+    `,
+  },
+  {
+    titre: "Chiffres",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       null ; zéro
       eins ; un
       zwei ; deux
@@ -353,8 +326,13 @@ const LISTES = [
       zwei Millionen ; deux millions
       eine Milliarde, -n ; un milliard
       zwei Milliarden ; deux milliards
-
-      # Ordre et calcul
+    `,
+  },
+  {
+    titre: "Ordre et calcul",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       die Reihenfolge, -n ; l'ordre
       erste ; premier
       zweite ; deuxième
@@ -373,8 +351,13 @@ const LISTES = [
       multiplizieren ; multiplier
       teilen ; diviser
       die Mathematik ; les mathématiques
-
-      # Mesures (190)
+    `,
+  },
+  {
+    titre: "Mesures (190)",
+    drapeau: "🇩🇪",
+    voix: "de-DE",
+    mots: `
       messen ; mesurer
       das Maß, -e ; la mesure, l'unité
       genau ; exact, exactement
