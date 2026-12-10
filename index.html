@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#140a33">
+  <meta name="description" content="Voc Éclair : révise ton vocabulaire en jouant ! Cartes, QCM chrono, écriture et match.">
+  <title>Voc Éclair ⚡</title>
+
+  <!-- Application installable (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Voc ⚡">
+
+  <!-- Polices Google Fonts : Lilita One (titres) et Nunito (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= ÉCRAN DE CHARGEMENT ================= -->
+  <div id="chargement" class="chargement" role="status" aria-live="polite">
+    <svg class="chargement-eclair" viewBox="0 0 64 64" aria-hidden="true">
+      <polygon points="38,2 10,36 29,36 22,62 54,24 35,24 44,2" fill="#ffd23f" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <p class="chargement-titre">Voc Éclair</p>
+    <div class="chargement-barre" aria-hidden="true"><span></span></div>
+    <p class="sr-only">Chargement du jeu…</p>
+  </div>
+
+  <!-- Décor : particules et éclairs en arrière-plan -->
+  <canvas id="fond" aria-hidden="true"></canvas>
+  <!-- Confettis (au-dessus de tout) -->
+  <canvas id="confettis" aria-hidden="true"></canvas>
+  <!-- Flash blanc quand un éclair tombe -->
+  <div id="flash" aria-hidden="true"></div>
+
+  <!-- Bouton son on/off, toujours visible (coupé par défaut : mode discret) -->
+  <button id="bouton-son" class="bouton-son" aria-pressed="false" aria-label="Activer le son">🔇</button>
+
+  <!-- Compte à rebours commun à tous les jeux -->
+  <div id="compte" class="decompte" aria-live="assertive">
+    <p id="compte-titre" class="compte-titre"></p>
+    <p id="compte-regle" class="compte-regle"></p>
+    <p id="compte-nombre" class="compte-nombre"></p>
+  </div>
+
+  <!-- ================= ÉCRAN TITRE ================= -->
+  <section id="ecran-titre" class="ecran actif" tabindex="-1" aria-label="Menu principal">
+    <div class="contenu">
+      <div class="barre-haut">
+        <!-- Mon profil : avatar, prénom, niveau -->
+        <button id="puce-profil" class="puce-profil" title="Mon profil">
+          <span id="puce-avatar" class="puce-avatar">🙂</span>
+          <span class="puce-texte">
+            <b id="puce-nom">Mon profil</b>
+            <small id="puce-niveau">Niveau 1</small>
+            <span class="mini-barre" aria-hidden="true"><span id="puce-xp"></span></span>
+          </span>
+        </button>
+        <span class="puce-serie" title="Jours d'affilée avec au moins une partie">🔥 <b id="serie-jours">0</b></span>
+      </div>
+
+      <div class="logo" id="logo">
+        <svg class="logo-eclair" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="degrade-eclair" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff59d"/>
+              <stop offset="0.5" stop-color="#ffd23f"/>
+              <stop offset="1" stop-color="#ff8a3d"/>
+            </linearGradient>
+          </defs>
+          <polygon points="38,2 10,36 29,36 22,62 54,24 35,24 44,2" fill="url(#degrade-eclair)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <h1 class="logo-texte">
+          <span class="l1">Voc</span>
+          <span class="l2">Éclair</span>
+        </h1>
+      </div>
+
+      <!-- La liste choisie -->
+      <button id="carte-liste" class="carte-liste" title="Changer de liste">
+        <span id="liste-drapeau" class="liste-drapeau">📚</span>
+        <span class="liste-texte">
+          <small>Liste choisie</small>
+          <b id="liste-titre">…</b>
+          <span class="liste-infos"><span id="liste-nombre">0 mot</span> · <span id="liste-maitrise">0 %</span> maîtrisés</span>
+          <span class="mini-barre large" aria-hidden="true"><span id="liste-barre"></span></span>
+        </span>
+        <span class="liste-changer">Changer ▸</span>
+      </button>
+
+      <!-- Sens des questions -->
+      <div class="reglages">
+        <div class="reglage" role="group" aria-label="Sens des questions">
+          <span class="reglage-nom">Sens</span>
+          <button class="pastille" data-sens="mot">Mot → traduction</button>
+          <button class="pastille" data-sens="trad">Traduction → mot</button>
+          <button class="pastille" data-sens="melange">🔀 Mélangé</button>
+        </div>
+        <div class="reglage" role="group" aria-label="Nombre de mots par partie">
+          <span class="reglage-nom">Mots</span>
+          <button class="pastille" data-nombre="10">10</button>
+          <button class="pastille" data-nombre="20">20</button>
+          <button class="pastille" data-nombre="0">Tous</button>
+        </div>
+      </div>
+
+      <!-- Les 4 modes de jeu (cartes créées par script.js) -->
+      <h2 class="titre-section">🎮 Jouer</h2>
+      <div id="grille-modes" class="jeux"></div>
+
+      <!-- Mots à revoir -->
+      <button id="carte-revoir" class="carte-revoir">
+        <span class="revoir-icone">🧠</span>
+        <span class="revoir-texte">
+          <b>Mots à revoir <span id="compteur-revoir" class="compteur">0</span></b>
+          <small id="revoir-sous-titre">Les mots ratés reviennent plus souvent</small>
+        </span>
+      </button>
+
+      <div class="liens">
+        <button id="bouton-coller" class="btn secondaire">➕ Coller une liste</button>
+        <button id="bouton-aide" class="btn secondaire">❓ Comment jouer</button>
+        <button id="bouton-installer" class="btn secondaire" hidden>📲 Installer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ÉCRAN DES LISTES ================= -->
+  <section id="ecran-listes" class="ecran" tabindex="-1" aria-labelledby="titre-listes">
+    <button class="bouton-quitter" data-retour aria-label="Retour au menu">✕</button>
+    <div class="contenu">
+      <h2 id="titre-listes" class="titre-ecran">📚 Mes listes</h2>
+      <button id="bouton-coller-2" class="btn bleu">➕ Coller une nouvelle liste</button>
+      <div id="groupes-listes" class="groupes-listes"></div>
+      <p class="petit">Pour modifier les listes intégrées, ouvre le fichier <b>listes.js</b>.</p>
+    </div>
+  </section>
+
+  <!-- ================= ÉCRAN : COLLER UNE LISTE ================= -->
+  <section id="ecran-import" class="ecran" tabindex="-1" aria-labelledby="titre-import">
+    <button class="bouton-quitter" data-retour="ecran-listes" aria-label="Retour aux listes">✕</button>
+    <div class="contenu">
+      <h2 id="titre-import" class="titre-ecran">➕ Coller une liste</h2>
+      <p class="petit consigne">
+        Copie deux colonnes depuis <b>Excel</b> (ou Google Sheets), ou écris une ligne par mot :
+        <code>mot ; traduction</code>. Une ligne <code># Titre</code> crée une liste séparée.
+      </p>
+
+      <div class="formulaire">
+        <div class="champ-ligne">
+          <label class="champ">
+            <span class="etiquette">Nom de la liste</span>
+            <input id="import-titre" type="text" maxlength="60" placeholder="Ex. Anglais · Chapitre 3" autocomplete="off">
+          </label>
+          <label class="champ petit-champ">
+            <span class="etiquette">Langue du mot</span>
+            <select id="import-langue">
+              <option value="">— aucune —</option>
+              <option value="en-GB|🇬🇧">🇬🇧 Anglais</option>
+              <option value="de-DE|🇩🇪">🇩🇪 Allemand</option>
+              <option value="es-ES|🇪🇸">🇪🇸 Espagnol</option>
+              <option value="it-IT|🇮🇹">🇮🇹 Italien</option>
+              <option value="pt-PT|🇵🇹">🇵🇹 Portugais</option>
+              <option value="nl-NL|🇳🇱">🇳🇱 Néerlandais</option>
+              <option value="fr-FR|🇫🇷">🇫🇷 Français</option>
+              <option value="la|🏛️">🏛️ Latin</option>
+            </select>
+          </label>
+        </div>
+        <label class="champ">
+          <span class="etiquette">Les mots</span>
+          <textarea id="import-texte" rows="10" spellcheck="false"
+            placeholder="the house ; la maison&#10;the door ; la porte&#10;to eat ; manger"></textarea>
+        </label>
+        <label class="case">
+          <input id="import-inverser" type="checkbox"> Inverser les colonnes (traduction d'abord)
+        </label>
+      </div>
+
+      <div id="import-apercu" class="apercu" aria-live="polite"></div>
+
+      <div class="boutons-fin">
+        <button id="bouton-import-ok" class="btn">💾 Enregistrer</button>
+        <button id="bouton-import-supprimer" class="btn secondaire danger" hidden>🗑️ Supprimer</button>
+      </div>
+      <p class="petit">La liste est enregistrée dans ce navigateur, sur cet appareil.</p>
+    </div>
+  </section>
+
+  <!-- ================= ÉCRAN : MOTS À REVOIR ================= -->
+  <section id="ecran-revoir" class="ecran" tabindex="-1" aria-labelledby="titre-revoir">
+    <button class="bouton-quitter" data-retour aria-label="Retour au menu">✕</button>
+    <div class="contenu">
+      <h2 id="titre-revoir" class="titre-ecran">🧠 Mots à revoir</h2>
+      <p id="revoir-resume" class="slogan"></p>
+      <div class="reglage" role="group" aria-label="Quels mots">
+        <button class="pastille" data-portee="liste">Cette liste</button>
+        <button class="pastille" data-portee="toutes">Toutes les listes</button>
+      </div>
+      <div id="revoir-modes" class="modes-revoir"></div>
+      <ul id="revoir-liste" class="liste-mots"></ul>
+      <p class="petit">
+        Un mot raté revient tout de suite, et reste ici tant que tu ne l'as pas réussi 2 fois.
+        Un mot su revient après 1 jour, puis 3, 7, 14 et 30 jours.
+        Les points montrent sa « boîte » : <span class="boite ratee">●○○○○</span> = raté, <span class="boite">●●●●●</span> = bien su.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ÉCRAN PROFIL ================= -->
+  <section id="ecran-profil" class="ecran" tabindex="-1" aria-labelledby="titre-profil">
+    <button class="bouton-quitter" data-retour aria-label="Retour au menu">✕</button>
+    <div class="contenu">
+      <h2 id="titre-profil" class="titre-ecran">👤 Mon profil</h2>
+
+      <label class="etiquette" for="champ-prenom">Ton prénom</label>
+      <input id="champ-prenom" type="text" placeholder="Ton prénom" maxlength="16" autocomplete="off">
+
+      <div class="carte-niveau">
+        <span id="profil-avatar" class="profil-avatar">🙂</span>
+        <div class="profil-infos">
+          <b id="profil-niveau">Niveau 1</b>
+          <div class="barre-xp" role="progressbar" aria-label="Progression vers le niveau suivant" id="profil-barre" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="profil-xp-remplie"></span></div>
+          <small id="profil-xp">0 / 100 XP</small>
+        </div>
+      </div>
+      <p id="profil-stats" class="profil-stats"></p>
+
+      <h3 class="titre-section">Avatar</h3>
+      <div id="grille-avatars" class="grille-choix" role="group" aria-label="Choix de l'avatar"></div>
+
+      <h3 class="titre-section">Thème</h3>
+      <div id="grille-themes" class="grille-choix themes" role="group" aria-label="Choix du thème"></div>
+
+      <button id="bouton-profil-ok" class="btn gros-moyen">✅ C'est bon !</button>
+    </div>
+  </section>
+
+  <!-- ================= ÉCRAN D'AIDE ================= -->
+  <section id="ecran-aide" class="ecran" tabindex="-1" aria-labelledby="titre-aide">
+    <button class="bouton-quitter" data-retour aria-label="Retour au menu">✕</button>
+    <div class="contenu">
+      <h2 id="titre-aide" class="titre-ecran">❓ Comment jouer</h2>
+      <div class="carte-aide">
+        <h3>🃏 Cartes</h3>
+        <p>Lis le mot, cherche la traduction dans ta tête, puis retourne la carte. Sois honnête : <b class="txt-vert">Je savais</b> ou <b class="txt-rouge">À revoir</b>.</p>
+        <p class="petit">Clavier : <kbd>Espace</kbd> retourner · <kbd>→</kbd> je savais · <kbd>←</kbd> à revoir</p>
+      </div>
+      <div class="carte-aide">
+        <h3>⏱️ QCM chrono</h3>
+        <p>60 secondes pour trouver un maximum de bonnes traductions parmi 4. Enchaîne les bonnes réponses : ta série fait monter les points !</p>
+        <p class="petit">Clavier : <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></p>
+      </div>
+      <div class="carte-aide">
+        <h3>✍️ Écrire</h3>
+        <p>Tape la traduction. Pas besoin des accents ni des majuscules, et une petite faute de frappe est pardonnée. L'article (le, die, the…) peut être oublié, mais un <b>mauvais</b> article compte faux.</p>
+        <p class="petit">Clavier : <kbd>Entrée</kbd> valider / continuer</p>
+      </div>
+      <div class="carte-aide">
+        <h3>🔗 Match</h3>
+        <p>Relie chaque mot à sa traduction le plus vite possible. Une erreur ajoute 2 secondes !</p>
+      </div>
+      <div class="carte-aide">
+        <h3>🧠 Répétition espacée</h3>
+        <p>Chaque mot raté revient plus souvent, et chaque mot su revient de plus en plus tard (1, 3, 7, 14 puis 30 jours). L'écran <b>Mots à revoir</b> les rassemble.</p>
+      </div>
+      <div class="carte-aide">
+        <h3>⭐ XP et séries</h3>
+        <p>Chaque partie rapporte des XP pour monter de niveau et débloquer avatars et thèmes. Joue chaque jour pour faire grandir ta série 🔥 !</p>
+      </div>
+      <button class="btn gros-moyen" data-retour>👍 Compris !</button>
+    </div>
+  </section>
+
+  <!-- ================= ÉCRAN DE JEU (commun aux 4 modes) ================= -->
+  <section id="ecran-jeu" class="ecran plein" tabindex="-1" aria-label="Partie en cours">
+    <button id="bouton-quitter-jeu" class="bouton-quitter" aria-label="Quitter la partie">✕</button>
+    <div class="hud">
+      <span id="hud-gauche" class="hud-bloc"></span>
+      <span id="hud-combo" class="hud-combo" aria-live="polite"></span>
+      <span id="hud-droite" class="hud-bloc"></span>
+    </div>
+    <div class="progression-jeu" aria-hidden="true"><span id="progression-remplie"></span></div>
+    <div id="zone-jeu" class="zone-jeu"></div>
+  </section>
+
+  <!-- ================= ÉCRAN DE FIN ================= -->
+  <section id="ecran-fin" class="ecran" tabindex="-1" aria-labelledby="titre-fin">
+    <div class="contenu">
+      <div class="badge" aria-hidden="true">
+        <div class="badge-rayons"></div>
+        <div id="badge-emoji" class="badge-emoji">⚡</div>
+      </div>
+      <p id="badge-nom" class="badge-nom"></p>
+      <h2 id="titre-fin" class="titre-ecran"></h2>
+      <p id="conseil" class="conseil"></p>
+
+      <div class="stats">
+        <div class="stat"><span id="stat-1-nom"></span><strong id="stat-1"></strong></div>
+        <div class="stat"><span id="stat-2-nom"></span><strong id="stat-2"></strong></div>
+        <div class="stat"><span id="stat-3-nom"></span><strong id="stat-3"></strong></div>
+      </div>
+      <p id="nouveau-record" class="nouveau-record" aria-live="polite"></p>
+
+      <div class="bloc-xp">
+        <div class="bloc-xp-haut">
+          <b id="xp-gagne">+0 XP</b>
+          <span id="xp-niveau">Niveau 1</span>
+        </div>
+        <div class="barre-xp"><span id="xp-barre"></span></div>
+        <p id="xp-details" class="xp-details"></p>
+      </div>
+
+      <div id="bloc-rates" class="bloc-rates">
+        <h3 class="titre-section">❌ À retravailler</h3>
+        <ul id="liste-rates" class="liste-mots"></ul>
+      </div>
+
+      <div class="boutons-fin">
+        <button id="bouton-rejouer" class="btn gros-moyen">🔁 Rejouer</button>
+        <button id="bouton-rejouer-rates" class="btn bleu">🧠 Revoir mes erreurs</button>
+        <button id="bouton-menu" class="btn secondaire">🏠 Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notifications (niveau gagné, etc.) -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="listes.js"></script>
+  <script src="vocab.js"></script>
+  <script src="script.js"></script>
+  <script src="modes.js"></script>
+</body>
+</html>
