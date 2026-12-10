@@ -10,7 +10,7 @@
 //  dans la liste FICHIERS et change le numéro de VERSION.
 // =====================================================
 
-const VERSION = "voc-eclair-v1";
+const VERSION = "voc-eclair-v2";
 
 const FICHIERS = [
   "./",
