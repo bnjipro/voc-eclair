@@ -378,74 +378,256 @@ LISTES.unshift({
 //  La rubrique « Verbes » (ajoutée après « Tout », pour ne pas
 //  mettre deux fois les mêmes mots dans « Tout »).
 //  Les # la coupent en petites listes, rangées ensemble.
+//  Pour chaque verbe, 3 cartes : le sens, la forme avec « du »,
+//  la forme avec « er » (comme dans « Verbes irréguliers à apprendre »).
 // -----------------------------------------------------
 LISTES.push({
   titre: "Verbes",
   drapeau: "🇩🇪",
   voix: "de-DE",
   mots: `
-    # Verbes de mes listes
-    trinken ; boire
-    probieren ; goûter
-    schmecken ; avoir un goût
-    kochen ; faire bouillir, faire la cuisine
-    braten ; rôtir
-    grillen ; faire griller
-    (sich) schneiden ; (se) couper
-    abwaschen ; faire la vaisselle
-    spülen ; rincer
-    abtrocknen ; sécher
-    bedienen ; servir
-    bestellen ; commander
-    zahlen ; payer
-    anzünden ; allumer
-    rauchen ; fumer
-    bestehen ; se composer
-    sammeln ; collectionner
-    hinzufügen ; ajouter
-    abnehmen ; diminuer
-    (sich) erhöhen ; augmenter
-    fehlen ; manquer
-    zählen ; compter
-    rechnen ; calculer
-    ausrechnen ; calculer
-    betragen ; s'élever (à)
-    addieren ; additionner
-    abziehen ; soustraire
-    multiplizieren ; multiplier
-    teilen ; diviser
-    messen ; mesurer
-
-    # Verbes courants
+    # Irréguliers 1 (sein → sprechen)
     sein ; être
+    sein (du) ; du bist
+    sein (er) ; er ist
     haben ; avoir
+    haben (du) ; du hast
+    haben (er) ; er hat
     werden ; devenir
-    machen ; faire
-    gehen ; aller
-    kommen ; venir
-    essen ; manger
-    sehen ; voir
-    sprechen ; parler
-    sagen ; dire
-    geben ; donner
-    nehmen ; prendre
-    wohnen ; habiter
-    arbeiten ; travailler
-    spielen ; jouer
-    lernen ; apprendre
-    schreiben ; écrire
-    lesen ; lire
-    hören ; entendre, écouter
-    fahren ; aller (en véhicule), conduire
-    kaufen ; acheter
-    schlafen ; dormir
-    verstehen ; comprendre
-    wissen ; savoir
-    finden ; trouver
-    brauchen ; avoir besoin de
-    können ; pouvoir
-    müssen ; devoir
+    werden (du) ; du wirst
+    werden (er) ; er wird
+    können ; pouvoir (capacité)
+    können (du) ; du kannst
+    können (er) ; er kann
+    müssen ; devoir (obligation)
+    müssen (du) ; du musst
+    müssen (er) ; er muss
+    dürfen ; avoir le droit
+    dürfen (du) ; du darfst
+    dürfen (er) ; er darf
     wollen ; vouloir
+    wollen (du) ; du willst
+    wollen (er) ; er will
+    sollen ; devoir (conseil)
+    sollen (du) ; du sollst
+    sollen (er) ; er soll
     mögen ; aimer
+    mögen (du) ; du magst
+    mögen (er) ; er mag
+    wissen ; savoir
+    wissen (du) ; du weißt
+    wissen (er) ; er weiß
+    gehen ; aller
+    gehen (du) ; du gehst
+    gehen (er) ; er geht
+    stehen ; être debout, se tenir debout
+    stehen (du) ; du stehst
+    stehen (er) ; er steht
+    sehen ; voir
+    sehen (du) ; du siehst
+    sehen (er) ; er sieht
+    lesen ; lire
+    lesen (du) ; du liest
+    lesen (er) ; er liest
+    essen ; manger
+    essen (du) ; du isst
+    essen (er) ; er isst
+    geben ; donner
+    geben (du) ; du gibst
+    geben (er) ; er gibt
+    nehmen ; prendre
+    nehmen (du) ; du nimmst
+    nehmen (er) ; er nimmt
+    sprechen ; parler
+    sprechen (du) ; du sprichst
+    sprechen (er) ; er spricht
+
+    # Irréguliers 2 (treffen → finden)
+    treffen ; rencontrer
+    treffen (du) ; du triffst
+    treffen (er) ; er trifft
+    laufen ; courir, marcher
+    laufen (du) ; du läufst
+    laufen (er) ; er läuft
+    schlafen ; dormir
+    schlafen (du) ; du schläfst
+    schlafen (er) ; er schläft
+    fahren ; rouler, conduire
+    fahren (du) ; du fährst
+    fahren (er) ; er fährt
+    tragen ; porter
+    tragen (du) ; du trägst
+    tragen (er) ; er trägt
+    schlagen ; frapper
+    schlagen (du) ; du schlägst
+    schlagen (er) ; er schlägt
+    rufen ; appeler
+    rufen (du) ; du rufst
+    rufen (er) ; er ruft
+    fallen ; tomber
+    fallen (du) ; du fällst
+    fallen (er) ; er fällt
+    halten ; tenir, arrêter
+    halten (du) ; du hältst
+    halten (er) ; er hält
+    lassen ; laisser
+    lassen (du) ; du lässt
+    lassen (er) ; er lässt
+    waschen ; laver
+    waschen (du) ; du wäschst
+    waschen (er) ; er wäscht
+    helfen ; aider
+    helfen (du) ; du hilfst
+    helfen (er) ; er hilft
+    vergessen ; oublier
+    vergessen (du) ; du vergisst
+    vergessen (er) ; er vergisst
+    gewinnen ; gagner
+    gewinnen (du) ; du gewinnst
+    gewinnen (er) ; er gewinnt
+    beginnen ; commencer
+    beginnen (du) ; du beginnst
+    beginnen (er) ; er beginnt
+    finden ; trouver
+    finden (du) ; du findest
+    finden (er) ; er findet
+
+    # Irréguliers 3 (sitzen → bleiben)
+    sitzen ; être assis
+    sitzen (du) ; du sitzt
+    sitzen (er) ; er sitzt
+    liegen ; être couché
+    liegen (du) ; du liegst
+    liegen (er) ; er liegt
+    ziehen ; tirer, déménager
+    ziehen (du) ; du ziehst
+    ziehen (er) ; er zieht
+    bitten ; demander, prier
+    bitten (du) ; du bittest
+    bitten (er) ; er bittet
+    empfehlen ; recommander
+    empfehlen (du) ; du empfiehlst
+    empfehlen (er) ; er empfiehlt
+    schreiben ; écrire
+    schreiben (du) ; du schreibst
+    schreiben (er) ; er schreibt
+    reiten ; monter à cheval
+    reiten (du) ; du reitest
+    reiten (er) ; er reitet
+    singen ; chanter
+    singen (du) ; du singst
+    singen (er) ; er singt
+    trinken ; boire
+    trinken (du) ; du trinkst
+    trinken (er) ; er trinkt
+    schwimmen ; nager
+    schwimmen (du) ; du schwimmst
+    schwimmen (er) ; er schwimmt
+    fliegen ; voler (avion)
+    fliegen (du) ; du fliegst
+    fliegen (er) ; er fliegt
+    bringen ; apporter
+    bringen (du) ; du bringst
+    bringen (er) ; er bringt
+    denken ; penser
+    denken (du) ; du denkst
+    denken (er) ; er denkt
+    bleiben ; rester
+    bleiben (du) ; du bleibst
+    bleiben (er) ; er bleibt
+
+    # Mon voc 1 (trinken → rauchen)
+    trinken ; boire
+    trinken (du) ; du trinkst
+    trinken (er) ; er trinkt
+    probieren ; goûter
+    probieren (du) ; du probierst
+    probieren (er) ; er probiert
+    schmecken ; avoir un goût
+    schmecken (du) ; du schmeckst
+    schmecken (er) ; er schmeckt
+    kochen ; faire bouillir, faire la cuisine
+    kochen (du) ; du kochst
+    kochen (er) ; er kocht
+    braten ; rôtir
+    braten (du) ; du brätst
+    braten (er) ; er brät
+    grillen ; faire griller
+    grillen (du) ; du grillst
+    grillen (er) ; er grillt
+    (sich) schneiden ; (se) couper
+    (sich) schneiden (du) ; du schneidest
+    (sich) schneiden (er) ; er schneidet
+    abwaschen ; faire la vaisselle
+    abwaschen (du) ; du wäschst ab
+    abwaschen (er) ; er wäscht ab
+    spülen ; rincer
+    spülen (du) ; du spülst
+    spülen (er) ; er spült
+    abtrocknen ; sécher
+    abtrocknen (du) ; du trocknest ab
+    abtrocknen (er) ; er trocknet ab
+    bedienen ; servir
+    bedienen (du) ; du bedienst
+    bedienen (er) ; er bedient
+    bestellen ; commander
+    bestellen (du) ; du bestellst
+    bestellen (er) ; er bestellt
+    zahlen ; payer
+    zahlen (du) ; du zahlst
+    zahlen (er) ; er zahlt
+    anzünden ; allumer
+    anzünden (du) ; du zündest an
+    anzünden (er) ; er zündet an
+    rauchen ; fumer
+    rauchen (du) ; du rauchst
+    rauchen (er) ; er raucht
+
+    # Mon voc 2 (bestehen → messen)
+    bestehen ; se composer
+    bestehen (du) ; du bestehst
+    bestehen (er) ; er besteht
+    sammeln ; collectionner
+    sammeln (du) ; du sammelst
+    sammeln (er) ; er sammelt
+    hinzufügen ; ajouter
+    hinzufügen (du) ; du fügst hinzu
+    hinzufügen (er) ; er fügt hinzu
+    abnehmen ; diminuer
+    abnehmen (du) ; du nimmst ab
+    abnehmen (er) ; er nimmt ab
+    (sich) erhöhen ; augmenter
+    (sich) erhöhen (du) ; du erhöhst
+    (sich) erhöhen (er) ; er erhöht
+    fehlen ; manquer
+    fehlen (du) ; du fehlst
+    fehlen (er) ; er fehlt
+    zählen ; compter
+    zählen (du) ; du zählst
+    zählen (er) ; er zählt
+    rechnen ; calculer
+    rechnen (du) ; du rechnest
+    rechnen (er) ; er rechnet
+    ausrechnen ; calculer
+    ausrechnen (du) ; du rechnest aus
+    ausrechnen (er) ; er rechnet aus
+    betragen ; s'élever (à)
+    betragen (du) ; du beträgst
+    betragen (er) ; er beträgt
+    addieren ; additionner
+    addieren (du) ; du addierst
+    addieren (er) ; er addiert
+    abziehen ; soustraire
+    abziehen (du) ; du ziehst ab
+    abziehen (er) ; er zieht ab
+    multiplizieren ; multiplier
+    multiplizieren (du) ; du multiplizierst
+    multiplizieren (er) ; er multipliziert
+    teilen ; diviser
+    teilen (du) ; du teilst
+    teilen (er) ; er teilt
+    messen ; mesurer
+    messen (du) ; du misst
+    messen (er) ; er misst
   `,
 });

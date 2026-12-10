@@ -172,7 +172,11 @@ function mauvaisesReponses(p, carte, q) {
   const vues = new Set();
   const candidates = [];
   // Les mots de la même liste d'abord (plus difficile), puis les autres
-  const tri = melanger(p.reserve).sort((a, b) => (b.liste === carte.liste) - (a.liste === carte.liste));
+  // Pour les verbes : une forme avec « du » (ou « er ») propose d'autres formes avec « du » (ou « er »)
+  const forme = (t) => (/^(du|er)\b/.exec(aPlat(t)) || /\b(du|er)$/.exec(aPlat(t)) || [""])[0];
+  const formeVoulue = forme(q.reponse);
+  const score = (c) => (c.liste === carte.liste) * 2 + (forme(cote(c)) === formeVoulue);
+  const tri = melanger(p.reserve).sort((a, b) => score(b) - score(a));
   for (const c of tri) {
     const texte = cote(c);
     const plat = aPlat(texte);
