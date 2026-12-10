@@ -31,18 +31,11 @@
 
 const LISTES = [
   {
-    titre: "Poisson (18)",
+    titre: "Légumes et poisson",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
       der Fisch, -e ; le poisson
-    `,
-  },
-  {
-    titre: "Légumes (19)",
-    drapeau: "🇩🇪",
-    voix: "de-DE",
-    mots: `
       das Gemüse ; les légumes
       die Bohne, -n ; le haricot
       die Erbse, -n ; le (petit) pois
@@ -56,7 +49,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Fruits (20)",
+    titre: "Fruits",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -76,7 +69,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Desserts et sucreries (21)",
+    titre: "Desserts et sucreries",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -88,7 +81,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Boissons (22)",
+    titre: "Boissons",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -114,7 +107,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Goût (23)",
+    titre: "Goût",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -136,7 +129,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Cuisine (24)",
+    titre: "Cuisine",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -160,7 +153,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Vaisselle (25)",
+    titre: "Vaisselle",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -185,7 +178,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Restaurant (26)",
+    titre: "Restaurant",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -207,7 +200,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Fumer (27)",
+    titre: "Fumer",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -226,7 +219,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Quantité (188)",
+    titre: "Quantité",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -267,7 +260,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Nombres (189)",
+    titre: "Nombres",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -354,7 +347,7 @@ const LISTES = [
     `,
   },
   {
-    titre: "Mesures (190)",
+    titre: "Mesures",
     drapeau: "🇩🇪",
     voix: "de-DE",
     mots: `
@@ -368,3 +361,15 @@ const LISTES = [
     `,
   },
 ];
+
+// -----------------------------------------------------
+//  La liste « Tout » : tous les mots des listes ci-dessus.
+//  Elle est fabriquée automatiquement (pas besoin d'y recopier les mots)
+//  et placée en premier, pour qu'elle s'ouvre au démarrage.
+// -----------------------------------------------------
+LISTES.unshift({
+  titre: "Tout",
+  drapeau: "🇩🇪",
+  voix: "de-DE",
+  mots: LISTES.map((liste) => liste.mots).join("\n"),
+});
