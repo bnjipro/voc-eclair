@@ -373,3 +373,79 @@ LISTES.unshift({
   voix: "de-DE",
   mots: LISTES.map((liste) => liste.mots).join("\n"),
 });
+
+// -----------------------------------------------------
+//  La rubrique « Verbes » (ajoutée après « Tout », pour ne pas
+//  mettre deux fois les mêmes mots dans « Tout »).
+//  Les # la coupent en petites listes, rangées ensemble.
+// -----------------------------------------------------
+LISTES.push({
+  titre: "Verbes",
+  drapeau: "🇩🇪",
+  voix: "de-DE",
+  mots: `
+    # Verbes de mes listes
+    trinken ; boire
+    probieren ; goûter
+    schmecken ; avoir un goût
+    kochen ; faire bouillir, faire la cuisine
+    braten ; rôtir
+    grillen ; faire griller
+    (sich) schneiden ; (se) couper
+    abwaschen ; faire la vaisselle
+    spülen ; rincer
+    abtrocknen ; sécher
+    bedienen ; servir
+    bestellen ; commander
+    zahlen ; payer
+    anzünden ; allumer
+    rauchen ; fumer
+    bestehen ; se composer
+    sammeln ; collectionner
+    hinzufügen ; ajouter
+    abnehmen ; diminuer
+    (sich) erhöhen ; augmenter
+    fehlen ; manquer
+    zählen ; compter
+    rechnen ; calculer
+    ausrechnen ; calculer
+    betragen ; s'élever (à)
+    addieren ; additionner
+    abziehen ; soustraire
+    multiplizieren ; multiplier
+    teilen ; diviser
+    messen ; mesurer
+
+    # Verbes courants
+    sein ; être
+    haben ; avoir
+    werden ; devenir
+    machen ; faire
+    gehen ; aller
+    kommen ; venir
+    essen ; manger
+    sehen ; voir
+    sprechen ; parler
+    sagen ; dire
+    geben ; donner
+    nehmen ; prendre
+    wohnen ; habiter
+    arbeiten ; travailler
+    spielen ; jouer
+    lernen ; apprendre
+    schreiben ; écrire
+    lesen ; lire
+    hören ; entendre, écouter
+    fahren ; aller (en véhicule), conduire
+    kaufen ; acheter
+    schlafen ; dormir
+    verstehen ; comprendre
+    wissen ; savoir
+    finden ; trouver
+    brauchen ; avoir besoin de
+    können ; pouvoir
+    müssen ; devoir
+    wollen ; vouloir
+    mögen ; aimer
+  `,
+});
