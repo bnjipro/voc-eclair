@@ -1736,4 +1736,4 @@ textarea::placeholder { color: #ffffff88; }
 }
 .barre-selection[hidden] { display: none; }
 .barre-selection .btn { box-shadow: 0 6px 24px #00000080; }
-.barre-selection .btn:disabled { opacity: 0.7; cursor: default; }
+.barre-selection .btn:disabled { background: #5b5b7a; color: #fff; cursor: default; }

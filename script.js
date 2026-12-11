@@ -1014,7 +1014,8 @@ function validerSelection() {
 }
 
 function basculerPlusieurs() {
-  selectionListes = selectionListes ? null : new Set(idsChoisis().filter(Boolean));
+  // On part des listes déjà mélangées, sinon de zéro
+  selectionListes = selectionListes ? null : new Set((sauvegarde.liste || "").startsWith("multi:") ? idsChoisis() : []);
   sons.clic();
   afficherListes();
 }
@@ -1057,7 +1058,10 @@ function afficherListes() {
           if (selectionListes.has(l.id)) selectionListes.delete(l.id);
           else selectionListes.add(l.id);
           sons.clic();
+          // On garde la position dans la page (sinon on remonte en haut à chaque case)
+          const position = $("ecran-listes").scrollTop;
           afficherListes();
+          $("ecran-listes").scrollTop = position;
           return;
         }
         sauvegarde.liste = l.id;
