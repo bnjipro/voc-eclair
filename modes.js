@@ -376,6 +376,9 @@ function demarrerEcrire(p) {
     if (index >= file.length) return finir();
     const carte = file[index];
     q = questionDe(carte);
+    // Un nom allemand à écrire : il faut le singulier ET le pluriel
+    q.pluriel = q.inverse && !!formesDuNom(carte.mot);
+    if (q.pluriel) q.reponse = reponseAvecPluriel(carte.mot);
     etat = "question";
 
     $("hud-gauche").textContent = "Mot " + Math.min(dejaNotees.size + 1, total) + " / " + total;
@@ -387,9 +390,11 @@ function demarrerEcrire(p) {
     question.append(el("p", "texte-question" + classeLongueur(q.question), q.question));
     const voix = boutonVoix(q.question, q.voixQuestion);
     if (voix) question.append(voix);
+    if (q.pluriel) question.append(el("span", "etiquette-carte", "✍️ Singulier + pluriel"));
     if (!calme) relancerAnimation(question, "arrive");
 
     champ.value = "";
+    champ.placeholder = q.pluriel ? "ex. die Tomate, die Tomaten" : "Ta traduction…";
     champ.classList.remove("juste", "faux");
     champ.setAttribute("aria-label", "Ta traduction de « " + q.question + " »");
     valider.textContent = "Valider ⏎";
@@ -408,7 +413,8 @@ function demarrerEcrire(p) {
     }
     etat = "correction";
     const carte = file[index];
-    const resultat = abandon ? { ok: false, note: "" } : verifier(tape, reponsesAcceptees(carte, q.inverse));
+    const resultat = abandon ? { ok: false, note: "" }
+      : (q.pluriel ? verifierAvecPluriel : verifier)(tape, reponsesAcceptees(carte, q.inverse));
     const premiereFois = !dejaNotees.has(carte);
     dejaNotees.add(carte);
     noter(carte, resultat.ok, !premiereFois);
@@ -430,6 +436,7 @@ function demarrerEcrire(p) {
     } else {
       titre.textContent = abandon ? "📖 La réponse était :"
         : resultat.note === "mauvais-article" ? "❌ Le mot est bon, mais pas l'article :"
+        : resultat.note === "pluriel" ? "❌ Il manque le pluriel :"
         : "❌ La réponse était :";
       titre.classList.add("txt-rouge");
       if (!abandon) secouer(champ);

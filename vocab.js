@@ -163,6 +163,74 @@ function fautesPermises(longueur) {
   return 0;
 }
 
+// =====================================================
+//  2 bis. LE PLURIEL DES NOMS ALLEMANDS (mode Écrire)
+//  "die Tomate, -n"   → singulier "die Tomate", pluriel "die Tomaten"
+//  "der Topf, ¨e"     → pluriel "die Töpfe"
+//  "der Teller, -"    → pluriel "die Teller"
+// =====================================================
+const UMLAUTS = { a: "ä", o: "ö", u: "ü", A: "Ä", O: "Ö", U: "Ü" };
+
+// Met l'umlaut sur la dernière voyelle a, o, u (ou au → äu) : "Topf" → "Töpf"
+function avecUmlaut(nom) {
+  const i = Math.max(nom.lastIndexOf("a"), nom.lastIndexOf("o"), nom.lastIndexOf("u"),
+    nom.lastIndexOf("A"), nom.lastIndexOf("O"), nom.lastIndexOf("U"));
+  if (i < 0) return nom;
+  // "au" : c'est le a qui prend l'umlaut ("Baum" → "Bäume")
+  if ((nom[i] === "u" || nom[i] === "U") && i > 0 && /[aA]/.test(nom[i - 1])) {
+    return nom.slice(0, i - 1) + UMLAUTS[nom[i - 1]] + nom.slice(i);
+  }
+  return nom.slice(0, i) + UMLAUTS[nom[i]] + nom.slice(i + 1);
+}
+
+// { singulier, pluriel } pour un nom avec une marque de pluriel, sinon null
+function formesDuNom(mot) {
+  const m = String(mot || "").match(/^(.*\S)\s*,\s*([-¨][^\s,;]*)\s*$/);
+  if (!m) return null;
+  const singulier = m[1].trim();
+  const marque = m[2];
+  const nom = singulier.split(/\s+/).pop();
+  const fin = marque.replace(/^[-¨]+/, "");
+  const pluriel = (marque.startsWith("¨") ? avecUmlaut(nom) : nom) + fin;
+  return { singulier, pluriel: "die " + pluriel };
+}
+
+// La réponse complète attendue : "die Tomate, die Tomaten" (ou le mot tel quel)
+function reponseAvecPluriel(mot) {
+  const f = formesDuNom(mot);
+  return f ? f.singulier + ", " + f.pluriel : mot;
+}
+
+// Comme verifier(), mais pour un nom il faut taper le singulier ET le pluriel.
+// "die Tomate, die Tomaten" ou "die Tomate die Tomaten" ou "die Tomate, Tomaten"
+function verifierAvecPluriel(tape, bonnesReponses) {
+  const liste = Array.isArray(bonnesReponses) ? bonnesReponses : [bonnesReponses];
+  const sansPluriel = liste.filter((r) => !formesDuNom(r));
+  const joueur = aPlat(tape);
+  let presque = null;
+  for (const r of liste) {
+    const f = formesDuNom(r);
+    if (!f) continue;
+    const plurielSansArticle = sansArticle(aPlat(f.pluriel));
+    const attendues = [];
+    variantes(f.singulier).forEach((sing) => {
+      attendues.push(sing + " " + aPlat(f.pluriel), sing + " " + plurielSansArticle);
+    });
+    if (attendues.includes(joueur)) return { ok: true, note: "" };
+    for (const a of attendues) {
+      if (distance(joueur, a) <= fautesPermises(a.length)) presque = { ok: true, note: "faute" };
+    }
+    // Le singulier seul est juste : il manque le pluriel
+    if (!presque && verifier(tape, f.singulier).ok) presque = { ok: false, note: "pluriel" };
+  }
+  if (presque && presque.ok) return presque;
+  if (sansPluriel.length) {
+    const r = verifier(tape, sansPluriel);
+    if (r.ok) return r;
+  }
+  return presque || { ok: false, note: "" };
+}
+
 // Compare ce qu'a tapé le joueur avec une ou plusieurs bonnes réponses.
 // Renvoie { ok, note } :
 //   ok = true  → la réponse compte comme juste
