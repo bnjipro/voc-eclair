@@ -138,8 +138,14 @@
     <button class="bouton-quitter" data-retour aria-label="Retour au menu">✕</button>
     <div class="contenu">
       <h2 id="titre-listes" class="titre-ecran">📚 Mes listes</h2>
-      <button id="bouton-coller-2" class="btn bleu">➕ Coller une nouvelle liste</button>
+      <div class="boutons-listes">
+        <button id="bouton-coller-2" class="btn bleu">➕ Coller une nouvelle liste</button>
+        <button id="bouton-plusieurs" class="btn secondaire">☑️ Choisir plusieurs listes</button>
+      </div>
       <div id="groupes-listes" class="groupes-listes"></div>
+      <div id="barre-selection" class="barre-selection" hidden>
+        <button id="bouton-jouer-selection" class="btn gros-moyen">✅ Choisir</button>
+      </div>
       <p class="petit">Pour modifier les listes intégrées, ouvre le fichier <b>listes.js</b>.</p>
     </div>
   </section>

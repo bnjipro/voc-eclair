@@ -110,7 +110,26 @@ function construireListes() {
 }
 
 function trouverListe(id) {
+  if (typeof id === "string" && id.startsWith("multi:")) return listeMelangee(id);
   return toutesLesListes.find((l) => l.id === id);
+}
+
+// Plusieurs listes jouées ensemble : id "multi:id1,id2,id3"
+// Les cartes gardent leur liste d'origine (la progression n'est pas perdue).
+function listeMelangee(id) {
+  const sousListes = id.slice(6).split(",").map((x) => toutesLesListes.find((l) => l.id === x)).filter(Boolean);
+  if (sousListes.length === 0) return undefined;
+  if (sousListes.length === 1) return sousListes[0];
+  return {
+    id: "multi:" + sousListes.map((l) => l.id).join(","),
+    titre: sousListes.length + " listes : " + sousListes.map((l) => l.titre).join(", "),
+    drapeau: "🧩",
+    voix: sousListes[0].voix,
+    groupe: "Plusieurs listes",
+    perso: false,
+    sousListes,
+    mots: sousListes.flatMap((l) => l.mots),
+  };
 }
 
 // La liste choisie (ou la première si elle n'existe plus)
@@ -120,6 +139,16 @@ function listeActive() {
 
 function cartesDe(liste) {
   if (!liste) return [];
+  if (liste.sousListes) {
+    // Pas deux fois la même paire (ex. un verbe présent dans deux listes)
+    const vues = new Set();
+    return liste.sousListes.flatMap(cartesDe).filter((c) => {
+      const cle = aPlat(c.mot) + "|" + aPlat(c.trad);
+      if (vues.has(cle)) return false;
+      vues.add(cle);
+      return true;
+    });
+  }
   return liste.mots.map(([mot, trad]) => ({ id: liste.id + "¦" + mot, mot, trad, liste: liste.id }));
 }
 
@@ -890,6 +919,7 @@ function ligneMot(carte, options = {}) {
 //  9. ÉCRAN TITRE ET RÉGLAGES
 // =====================================================
 function allerAuMenu() {
+  selectionListes = null;
   construireListes();
   majEcranTitre();
   afficherEcran("ecran-titre");
@@ -912,7 +942,7 @@ function majEcranTitre() {
   const cartes = cartesDe(liste);
   const pourcent = maitrise(cartes, ficheDe);
   $("liste-drapeau").textContent = liste ? liste.drapeau : "📚";
-  $("liste-titre").textContent = liste ? (liste.groupe && !liste.groupe.startsWith("Listes") && !liste.perso ? liste.groupe + " · " : "") + liste.titre : "Aucune liste";
+  $("liste-titre").textContent = liste ? (liste.groupe && !liste.groupe.startsWith("Listes") && !liste.perso && !liste.sousListes ? liste.groupe + " · " : "") + liste.titre : "Aucune liste";
   $("liste-nombre").textContent = pluriel(cartes.length, "mot");
   $("liste-maitrise").textContent = pourcent + " %";
   $("liste-barre").style.width = pourcent + "%";
@@ -952,8 +982,46 @@ function majEcranTitre() {
 // =====================================================
 //  10. ÉCRANS LISTES ET COLLER UNE LISTE
 // =====================================================
+// Choisir plusieurs listes : null = mode normal, sinon un Set des ids cochés
+let selectionListes = null;
+
+function idsChoisis() {
+  const id = sauvegarde.liste || "";
+  return id.startsWith("multi:") ? id.slice(6).split(",") : [listeActive() && listeActive().id];
+}
+
+function majBarreSelection() {
+  const barre = $("barre-selection");
+  barre.hidden = !selectionListes;
+  $("bouton-plusieurs").textContent = selectionListes ? "✖️ Annuler" : "☑️ Choisir plusieurs listes";
+  if (!selectionListes) return;
+  const ids = [...selectionListes];
+  const cartes = cartesDe(listeMelangee("multi:" + ids.join(",")));
+  $("bouton-jouer-selection").disabled = ids.length === 0;
+  $("bouton-jouer-selection").textContent = ids.length === 0
+    ? "Coche au moins une liste"
+    : "✅ Choisir " + pluriel(ids.length, "liste") + " (" + pluriel(cartes.length, "mot") + ")";
+}
+
+function validerSelection() {
+  const ids = [...selectionListes];
+  if (ids.length === 0) return;
+  sauvegarde.liste = ids.length === 1 ? ids[0] : "multi:" + ids.join(",");
+  selectionListes = null;
+  sauver();
+  sons.clic();
+  allerAuMenu();
+}
+
+function basculerPlusieurs() {
+  selectionListes = selectionListes ? null : new Set(idsChoisis().filter(Boolean));
+  sons.clic();
+  afficherListes();
+}
+
 function afficherListes() {
   construireListes();
+  majBarreSelection();
   const conteneur = $("groupes-listes");
   conteneur.innerHTML = "";
   const groupes = [];
@@ -971,8 +1039,13 @@ function afficherListes() {
     const grille = el("div", "grille-listes");
     g.listes.forEach((l) => {
       const cartes = cartesDe(l);
-      const ligne = el("div", "ligne-liste" + (l.id === listeActive().id ? " active" : ""));
+      const coche = selectionListes ? selectionListes.has(l.id) : idsChoisis().includes(l.id);
+      const ligne = el("div", "ligne-liste" + (coche ? " active" : ""));
       const bouton = el("button", "choisir-liste");
+      if (selectionListes) {
+        bouton.setAttribute("aria-pressed", coche ? "true" : "false");
+        bouton.append(el("span", "case-liste", coche ? "✅" : "⬜"));
+      }
       bouton.append(el("span", "liste-drapeau petit-drapeau", l.drapeau));
       const texte = el("span", "liste-texte");
       texte.append(el("b", "", l.titre));
@@ -980,6 +1053,13 @@ function afficherListes() {
       texte.append(el("small", "", pluriel(cartes.length, "mot") + " · " + maitrise(cartes, ficheDe) + " % maîtrisés" + (aRevoir ? " · 🧠 " + aRevoir : "")));
       bouton.append(texte);
       bouton.addEventListener("click", () => {
+        if (selectionListes) {
+          if (selectionListes.has(l.id)) selectionListes.delete(l.id);
+          else selectionListes.add(l.id);
+          sons.clic();
+          afficherListes();
+          return;
+        }
         sauvegarde.liste = l.id;
         sauver();
         sons.clic();
@@ -1250,6 +1330,8 @@ function brancherBoutons() {
   });
   $("bouton-coller").addEventListener("click", () => ouvrirImport());
   $("bouton-coller-2").addEventListener("click", () => ouvrirImport());
+  $("bouton-plusieurs").addEventListener("click", basculerPlusieurs);
+  $("bouton-jouer-selection").addEventListener("click", validerSelection);
   $("bouton-aide").addEventListener("click", () => {
     sons.clic();
     afficherEcran("ecran-aide");

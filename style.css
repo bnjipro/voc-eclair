@@ -1717,3 +1717,23 @@ textarea::placeholder { color: #ffffff88; }
     transition-delay: 0s !important;
   }
 }
+
+/* ===== Choisir plusieurs listes ===== */
+.boutons-listes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.case-liste { font-size: 1.4rem; }
+.barre-selection {
+  position: sticky;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  z-index: 5;
+}
+.barre-selection[hidden] { display: none; }
+.barre-selection .btn { box-shadow: 0 6px 24px #00000080; }
+.barre-selection .btn:disabled { opacity: 0.7; cursor: default; }
